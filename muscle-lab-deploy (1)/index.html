@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUSCLE LAB | 재활 운동과 근육 세포 에너지 대사</title>
+<style>
+:root{--bg:#0a1020;--panel:#121d32;--panel2:#172640;--line:#2b3c59;--text:#eef4ff;--muted:#9fb0ca;--cyan:#62d8e8;--lime:#b7ef83;--orange:#ffb86b;--pink:#ff8caa}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% -20%,#20375b 0%,#0a1020 55%);color:var(--text);font-family:Inter,"Pretendard","Noto Sans KR",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:28px 22px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+.brand{font-size:13px;letter-spacing:.18em;color:var(--cyan);font-weight:800}.tag{font-size:12px;color:var(--lime);border:1px solid #45634d;padding:7px 11px;border-radius:20px}
+h1{font-size:clamp(26px,4vw,42px);margin:9px 0 8px;letter-spacing:-.04em}.sub{color:var(--muted);line-height:1.65;max-width:800px;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:18px}.panel{background:linear-gradient(155deg,#172640,#101a2d);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 45px #0003}
+.panel h2{font-size:16px;margin:0 0 18px}.control{margin:0 0 24px}.control-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:14px}.value{color:var(--cyan);font-weight:800;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--cyan);cursor:pointer}.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:4px}
+.preset{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.preset button,.reset{border:1px solid var(--line);background:#1a2a45;color:var(--text);padding:8px 10px;border-radius:10px;cursor:pointer;font-size:12px}.preset button:hover,.reset:hover{border-color:var(--cyan)}
+.note{font-size:12px;color:var(--muted);line-height:1.55;background:#0d1729;border-radius:12px;padding:12px;margin-top:16px}
+.visual-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.live{font-size:11px;color:var(--lime);letter-spacing:.12em}
+.scene{height:310px;margin:14px 0 18px;border-radius:16px;overflow:hidden;position:relative;background:radial-gradient(ellipse at center,#263d5d 0%,#14243c 48%,#0b1528 100%);border:1px solid #304763}
+.scene:before{content:none}
+.scene svg{width:100%;height:100%;display:block}.mito{filter:drop-shadow(0 14px 15px #0008)}.crista{stroke:#f9c18b;stroke-width:5;fill:none;stroke-linecap:round;opacity:.9}
+.particle{animation:float 5s ease-in-out infinite alternate}.p2{animation-delay:-2s}.p3{animation-delay:-3.5s}
+@keyframes float{from{transform:translateY(-5px)}to{transform:translateY(7px)}}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:-7px 0 15px}.legend span{display:flex;align-items:center;gap:6px}.dot{width:8px;height:8px;border-radius:50%;display:inline-block}.dot.cyan{background:#76e7f4}.dot.yellow{background:#ffe08a}.dot.green{background:#b8ef83}.dot.blue{background:#73d9ec}\n.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{background:#0d1729;border:1px solid #263a58;border-radius:13px;padding:13px}.metric small{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}.metric strong{font-size:21px;font-variant-numeric:tabular-nums}.unit{font-size:11px;color:var(--muted);margin-left:4px}
+.barwrap{height:6px;background:#24344d;border-radius:10px;margin-top:9px;overflow:hidden}.bar{height:100%;width:50%;background:linear-gradient(90deg,var(--cyan),var(--lime));border-radius:10px;transition:width .3s}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.explain{font-size:13px;color:#d4e0f2;line-height:1.7}.explain b{color:var(--lime)}.status{padding:12px 14px;border-radius:12px;background:#0d1729;border-left:3px solid var(--cyan);font-size:13px;line-height:1.6;color:#dce8f8}
+.flow{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:14px}.node{background:#1c304d;border:1px solid #3a5274;padding:9px 12px;border-radius:10px;font-size:12px}.arrow{color:var(--cyan)}
+.footer{color:#8295b2;font-size:11px;line-height:1.6;margin-top:18px}
+@media(max-width:800px){.grid,.bottom{grid-template-columns:1fr}.scene{height:260px}.metrics{grid-template-columns:1fr 1fr}.wrap{padding:20px 14px 36px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">MUSCLE LAB / BIOLOGY SIMULATOR</div><div class="tag">REHABILITATION EXERCISE MODE</div></div>
+  <h1>재활 운동에 따른 근육 세포의 에너지 대사 변화</h1>
+  <p class="sub">재활 운동의 강도와 근육에 공급되는 산소량을 조절해 보세요. 조건에 따라 미토콘드리아의 산소 이용과 ATP 생성이 어떻게 달라지는지 단순화한 모형으로 확인할 수 있습니다.</p>
+  <div class="grid">
+    <section class="panel">
+      <h2>실험 조건 조절</h2>
+      <div class="control">
+        <div class="control-head"><label for="intensity">재활 운동 강도</label><span class="value" id="intensityValue">중강도 · 50%</span></div>
+        <input id="intensity" type="range" min="0" max="100" value="50">
+        <div class="ends"><span>휴식에 가까움</span><span>높은 운동 부하</span></div>
+        <div class="preset"><button data-i="20">저강도</button><button data-i="50">중강도</button><button data-i="80">고강도</button></div>
+      </div>
+      <div class="control">
+        <div class="control-head"><label for="oxygen">산소 공급량</label><span class="value" id="oxygenValue">보통 · 60%</span></div>
+        <input id="oxygen" type="range" min="10" max="100" value="60">
+        <div class="ends"><span>제한적</span><span>충분함</span></div>
+      </div>
+      <button class="reset" id="reset">조건 초기화</button>
+      <div class="note"><b>실험할 때:</b> 운동 강도를 높여도 산소 공급량이 낮으면 유산소 호흡이 요구량을 모두 충족하지 못할 수 있습니다. 두 변인을 하나씩 바꿔 차이를 비교해 보세요.</div>
+    </section>
+    <section class="panel">
+      <div class="visual-head"><h2>미토콘드리아 내부 변화</h2><span class="live">● LIVE MODEL</span></div>
+      <div class="scene">
+        <svg viewBox="0 0 760 360" role="img" aria-label="미토콘드리아 단면에서 전자 전달계, 수소 이온 기울기, ATP 합성효소와 산소의 역할을 보여주는 교육용 모형">
+          <defs>
+            <linearGradient id="outer" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc994"/><stop offset=".55" stop-color="#ee927e"/><stop offset="1" stop-color="#b96683"/></linearGradient>
+            <linearGradient id="matrix" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#263d68"/><stop offset="1" stop-color="#182944"/></linearGradient>
+            <linearGradient id="membrane" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd7a6"/><stop offset="1" stop-color="#e98d7b"/></linearGradient>
+            <filter id="softGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+
+          <text x="24" y="28" fill="#dceaff" font-size="13" font-weight="700">막 사이 공간</text>
+          <text x="24" y="339" fill="#dceaff" font-size="13" font-weight="700">기질(Matrix)</text>
+          <path d="M20 42 H740" stroke="#5b779b" stroke-dasharray="4 6" opacity=".5"/>
+          <path d="M20 315 H740" stroke="#5b779b" stroke-dasharray="4 6" opacity=".5"/>
+
+          <!-- Mitochondrial inner-membrane cross-section -->
+          <path d="M38 180 C110 155 145 198 205 180 S300 160 365 180 S470 198 530 180 S645 158 722 180"
+                fill="none" stroke="url(#membrane)" stroke-width="18" stroke-linecap="round"/>
+          <path d="M38 194 C110 169 145 212 205 194 S300 174 365 194 S470 212 530 194 S645 172 722 194"
+                fill="none" stroke="#ffb78e" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+          <text x="375" y="224" fill="#f6c59f" font-size="11" text-anchor="middle">미토콘드리아 내막</text>
+
+          <!-- ETC protein complexes embedded in membrane -->
+          <g id="complexes">
+            <g id="complexI">
+              <rect x="125" y="145" width="48" height="62" rx="12" fill="#54a9b9" stroke="#b5f4f4" stroke-width="2"/>
+              <text x="149" y="180" fill="#071827" font-size="14" font-weight="800" text-anchor="middle">I</text>
+            </g>
+            <g id="complexIII">
+              <rect x="285" y="145" width="48" height="62" rx="12" fill="#54a9b9" stroke="#b5f4f4" stroke-width="2"/>
+              <text x="309" y="180" fill="#071827" font-size="14" font-weight="800" text-anchor="middle">III</text>
+            </g>
+            <g id="complexIV">
+              <rect x="445" y="145" width="48" height="62" rx="12" fill="#54a9b9" stroke="#b5f4f4" stroke-width="2"/>
+              <text x="469" y="180" fill="#071827" font-size="14" font-weight="800" text-anchor="middle">IV</text>
+            </g>
+          </g>
+
+          <!-- ATP synthase -->
+          <g id="atpSynthase">
+            <rect x="595" y="160" width="34" height="50" rx="10" fill="#b5d77e" stroke="#e7ffc1" stroke-width="2"/>
+            <circle cx="612" cy="143" r="18" fill="#b5d77e" stroke="#e7ffc1" stroke-width="2"/>
+            <path d="M612 160 V123" stroke="#e7ffc1" stroke-width="5" stroke-linecap="round"/>
+            <text x="612" y="147" fill="#20351d" font-size="9" font-weight="800" text-anchor="middle">ATP</text>
+          </g>
+
+          <!-- Electron flow -->
+          <g id="electronFlow" stroke="#ffe08a" stroke-width="4" fill="none" stroke-linecap="round" filter="url(#softGlow)">
+            <path d="M176 175 H275"/><path d="M336 175 H435"/><path d="M496 175 H548"/>
+          </g>
+          <g fill="#ffe08a"><path d="M268 168 L280 175 L268 182Z"/><path d="M428 168 L440 175 L428 182Z"/><path d="M541 168 L553 175 L541 182Z"/></g>
+          <text x="305" y="128" fill="#ffe08a" font-size="12" text-anchor="middle">전자 전달</text>
+
+          <!-- Protons in intermembrane space; count controlled by oxygen/energy throughput -->
+          <g id="protons" fill="#76e7f4" stroke="#d4fbff" stroke-width="1.2">
+            <circle cx="110" cy="75" r="9"/><circle cx="150" cy="58" r="9"/><circle cx="194" cy="82" r="9"/>
+            <circle cx="248" cy="58" r="9"/><circle cx="290" cy="83" r="9"/><circle cx="345" cy="58" r="9"/>
+            <circle cx="392" cy="82" r="9"/><circle cx="438" cy="58" r="9"/><circle cx="510" cy="78" r="9"/>
+            <circle cx="558" cy="56" r="9"/><circle cx="650" cy="78" r="9"/>
+          </g>
+          <g id="protonPumps" stroke="#76e7f4" stroke-width="3" fill="none" stroke-linecap="round">
+            <path d="M149 142 V106"/><path d="M309 142 V106"/><path d="M469 142 V106"/>
+          </g>
+          <g fill="#76e7f4"><path d="M142 113 L149 101 L156 113Z"/><path d="M302 113 L309 101 L316 113Z"/><path d="M462 113 L469 101 L476 113Z"/></g>
+          <text x="375" y="48" fill="#76e7f4" font-size="12" text-anchor="middle">H⁺ 축적 → 양성자 기울기</text>
+
+          <!-- Proton flow through ATP synthase -->
+          <g id="protonReturn" stroke="#b8ef83" stroke-width="3" fill="none" stroke-linecap="round">
+            <path d="M612 92 V119"/>
+          </g>
+          <path d="M605 111 L612 123 L619 111Z" fill="#b8ef83"/>
+          <text x="646" y="112" fill="#b8ef83" font-size="11">H⁺ 이동</text>
+          <g id="atpOutput" fill="#b8ef83" stroke="#efffd8" stroke-width="1">
+            <circle cx="660" cy="245" r="9"/><circle cx="688" cy="270" r="9"/><circle cx="642" cy="286" r="9"/>
+          </g>
+          <text x="665" y="316" fill="#b8ef83" font-size="12" text-anchor="middle">ATP 생성</text>
+
+          <!-- Oxygen as final electron acceptor -->
+          <g id="oxygenUse">
+            <circle cx="548" cy="258" r="15" fill="#73d9ec" opacity=".18" stroke="#73d9ec" stroke-width="2"/>
+            <text x="548" y="262" fill="#a8f3ff" font-size="11" font-weight="800" text-anchor="middle">O₂</text>
+            <path d="M469 207 Q490 232 530 248" stroke="#73d9ec" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>
+            <text x="485" y="286" fill="#a8f3ff" font-size="11">최종 전자 수용체</text>
+          </g>
+          <text x="150" y="250" fill="#dceaff" font-size="11" text-anchor="middle">복합체 I</text>
+          <text x="310" y="250" fill="#dceaff" font-size="11" text-anchor="middle">복합체 III</text>
+          <text x="470" y="250" fill="#dceaff" font-size="11" text-anchor="middle">복합체 IV</text>
+        </svg>
+      </div>
+      <div class="legend"><span><i class="dot cyan"></i>수소 이온(H⁺)</span><span><i class="dot yellow"></i>전자 이동</span><span><i class="dot green"></i>ATP 생성</span><span><i class="dot blue"></i>산소(O₂)</span></div>
+      <div class="metrics">
+        <div class="metric"><small>ATP 생성 수준</small><strong id="atp">중간</strong><div class="barwrap"><div class="bar" id="atpBar"></div></div></div>
+        <div class="metric"><small>산소 이용 수준</small><strong id="o2">60</strong><span class="unit">상대값</span><div class="barwrap"><div class="bar" id="o2Bar"></div></div></div>
+        <div class="metric"><small>에너지 요구량</small><strong id="demand">50</strong><span class="unit">상대값</span><div class="barwrap"><div class="bar" id="demandBar"></div></div></div>
+      </div>
+    </section>
+  </div>
+  <div class="bottom">
+    <section class="panel"><h2>현재 조건의 해석</h2><div class="status" id="status">운동 강도와 산소 공급이 균형을 이루고 있습니다. 미토콘드리아에서 산소를 이용한 세포 호흡이 ATP 생성에 기여합니다.</div>
+      <div class="flow"><span class="node">영양소</span><span class="arrow">→</span><span class="node">미토콘드리아</span><span class="arrow">+</span><span class="node">산소</span><span class="arrow">→</span><span class="node">ATP</span></div>
+    </section>
+    <section class="panel"><h2>생명과학 개념 연결</h2><p class="explain"><b>미토콘드리아</b>는 세포 호흡이 활발하게 일어나는 세포 소기관입니다. 내막의 주름 구조인 크리스타에는 전자 전달계와 ATP 합성효소가 있어 ATP 생성에 중요한 역할을 합니다.</p><p class="explain">운동 강도가 높아지면 근육의 ATP 요구량이 증가합니다. 산소는 전자 전달계의 최종 전자 수용체이므로 산소가 부족하면 전자 흐름과 H⁺ 기울기 형성, 산화적 인산화에 의한 ATP 생성이 제한될 수 있습니다.</p></section>
+  </div>
+  <p class="footer">※ 교육용 개념 모형입니다. 수치는 실제 인체 측정값이나 임상 예측값이 아닌 조건 간 관계를 이해하기 위한 상대 지표입니다. 실제 재활 운동의 종류와 강도는 개인의 상태 및 전문가의 지도를 바탕으로 결정해야 합니다.</p>
+</div>
+<script>
+const intensity=document.getElementById('intensity'), oxygen=document.getElementById('oxygen');
+const $=id=>document.getElementById(id);
+function update(){
+ const i=+intensity.value, o=+oxygen.value;
+ const demand= Math.round(12+i*.88);
+ // A conceptual aerobic capacity proxy: oxygen availability limits usable aerobic output.
+ const capacity=Math.round(o*.88);
+ const aerobic=Math.min(demand,capacity);
+ const efficiency=Math.round(Math.min(100,(aerobic/Math.max(1,demand))*100));
+ const atpLevel= Math.round(15+efficiency*.75);
+ const level=efficiency<45?'낮음':efficiency<78?'중간':'높음';
+ const label=i<34?'저강도':i<67?'중강도':'고강도';
+ $('intensityValue').textContent=`${label} · ${i}%`;
+ $('oxygenValue').textContent=`${o<35?'낮음':o<70?'보통':'높음'} · ${o}%`;
+ $('atp').textContent=level; $('o2').textContent=o; $('demand').textContent=demand;
+ $('atpBar').style.width=atpLevel+'%'; $('o2Bar').style.width=o+'%'; $('demandBar').style.width=demand+'%';
+ // Animate pathway intensity in the conceptual diagram.
+ // The membrane shape stays stable: acute exercise changes pathway flux, not organelle anatomy.
+ const flowOpacity = 0.18 + efficiency / 120;
+ $('electronFlow').style.opacity = flowOpacity;
+ $('protonPumps').style.opacity = flowOpacity;
+ $('protonReturn').style.opacity = flowOpacity;
+ $('complexes').style.opacity = 0.45 + efficiency / 180;
+ $('atpSynthase').style.opacity = 0.45 + efficiency / 180;
+ $('oxygenUse').style.opacity = 0.2 + Math.min(o, demand) / 120;
+ $('protons').style.opacity = 0.15 + efficiency / 115;
+ $('atpOutput').style.opacity = 0.15 + efficiency / 115;
+ // Change the number of visible H+ and ATP markers to make differences easy to notice.
+ const protonCount = Math.max(2, Math.round(efficiency / 9));
+ const atpCount = Math.max(1, Math.round(efficiency / 14));
+ [...$('protons').children].forEach((el, idx) => { el.style.display = idx < protonCount ? '' : 'none'; });
+ [...$('atpOutput').children].forEach((el, idx) => { el.style.display = idx < atpCount ? '' : 'none'; });
+ let msg;
+ if(o+3<demand*.88){
+   msg=`현재는 운동 강도에 따른 에너지 요구량(${demand})에 비해 산소 공급(${o})이 상대적으로 제한적입니다. 미토콘드리아의 산화적 인산화가 요구량을 모두 충족하기 어려워, 세포는 해당과정 등 다른 에너지 공급 경로에도 더 의존할 수 있습니다.`;
+ } else if(i<30){
+   msg='운동 강도가 낮아 근육의 ATP 요구량이 비교적 적습니다. 현재 산소 공급 조건에서는 미토콘드리아의 유산소 세포 호흡이 에너지 공급에 충분히 기여할 수 있습니다.';
+ } else {
+   msg='현재 산소 공급이 운동에 따른 에너지 요구량을 대체로 뒷받침합니다. 미토콘드리아의 산화적 인산화를 통해 ATP를 생성하는 비중이 커질 수 있습니다.';
+ }
+ $('status').textContent=msg;
+}
+intensity.addEventListener('input',update); oxygen.addEventListener('input',update);
+document.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>{intensity.value=b.dataset.i;update()}));
+$('reset').addEventListener('click',()=>{intensity.value=50;oxygen.value=60;update()});
+update();
+</script>
+</body>
+</html>
